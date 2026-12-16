@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addan (@addanist)</title>
+<meta name="description" content="Addan — Developer from Nepal building local AI tools and web applications.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/31057047?v=4">
+<style>
+  :root {
+    --bg: #faf9f7;
+    --surface: #ffffff;
+    --surface-2: #f3f1ec;
+    --fg: #18181b;
+    --muted: #52525b;
+    --border: #e4e2dc;
+    --accent: #c2412f;
+    --accent-soft: rgba(194, 65, 47, 0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111113;
+      --surface: #18181b;
+      --surface-2: #222226;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #ef6c57;
+      --accent-soft: rgba(239, 108, 87, 0.14);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111113;
+    --surface: #18181b;
+    --surface-2: #222226;
+    --fg: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #27272a;
+    --accent: #ef6c57;
+    --accent-soft: rgba(239, 108, 87, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 36px 22px 72px; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+  .nav { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
+  .nav a:hover { color: var(--fg); }
+  .theme-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.2; letter-spacing: -0.025em; }
+  .hero p { margin: 0; color: var(--muted); max-width: 560px; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .pill.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-weight: 500;
+  }
+  h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .featured {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 36px;
+  }
+  .featured-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .featured h3 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .featured p { margin: 0 0 14px; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .tag {
+    font-size: 12px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+  .link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .link-btn:hover { text-decoration: underline; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .card b { font-size: 15px; }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+  .card small { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">addanist.github.io</a>
+    <nav class="nav">
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/addanist" target="_blank" rel="noopener">GitHub</a>
+      <button class="theme-btn" id="themeBtn" type="button">Theme</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/31057047?v=4" alt="Addan">
+    <div>
+      <h1>Hi, I'm Addan</h1>
+      <p>Developer from Nepal building practical web apps, automation, and local-first AI tools.</p>
+      <div class="meta-row">
+        <a class="pill primary" href="https://github.com/addanist" target="_blank" rel="noopener">GitHub @addanist</a>
+        <span class="pill">📍 Nepal</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Featured Project</h2>
+    <article class="featured">
+      <div class="featured-head">
+        <h3>Local AI Photo Sorter</h3>
+        <span class="badge">Ollama · Offline AI</span>
+      </div>
+      <p>
+        Sort thousands of photos and videos on your own laptop with a live visual dashboard.
+        Runs 100% offline with Ollama (<code>qwen2.5vl:7b</code>) or OpenCode, groups GPS photos by neighborhood at home and city when traveling, prioritizes folders like Sunrise &amp; Sunset and Food, detects blurry shots &amp; burst duplicates, clusters faces locally via Apple Vision, and includes an interactive OpenStreetMap view + OCR search.
+      </p>
+      <div class="tags">
+        <span class="tag">Ollama</span>
+        <span class="tag">OpenCode</span>
+        <span class="tag">EXIF GPS &amp; Map</span>
+        <span class="tag">Apple Vision</span>
+        <span class="tag">Python</span>
+      </div>
+      <a class="link-btn" href="https://github.com/addanist/claude-photo-sorter" target="_blank" rel="noopener">View on GitHub →</a>
+    </article>
+
+    <h2>Public Repositories</h2>
+    <div class="grid" id="repoGrid">
+      <a class="card" href="https://github.com/addanist/claude-photo-sorter" target="_blank" rel="noopener">
+        <b>claude-photo-sorter</b>
+        <p>Local AI photo sorter with Ollama offline vision, OpenCode, smart GPS &amp; map, blur detection, Apple Vision People grouping, and OCR search.</p>
+        <small>Python · Fork with local AI extensions</small>
+      </a>
+      <a class="card" href="https://github.com/addanist/greenlight" target="_blank" rel="noopener">
+        <b>greenlight</b>
+        <p>A simple end-user interface for BigBlueButton servers.</p>
+        <small>Public repository</small>
+      </a>
+      <a class="card" href="https://github.com/addanist/wifigod" target="_blank" rel="noopener">
+        <b>wifigod</b>
+        <p>Wireless Security Testing v1.0.</p>
+        <small>Public repository</small>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr"></span> Addan</span>
+    <a href="https://github.com/addanist/addanist.github.io" target="_blank" rel="noopener">Site source on GitHub</a>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  const saved = localStorage.getItem("theme");
+  if (saved) root.dataset.theme = saved;
+  document.getElementById("themeBtn").onclick = () => {
+    const dark = root.dataset.theme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = dark ? "light" : "dark";
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  };
+</script>
+</body>
+</html>
